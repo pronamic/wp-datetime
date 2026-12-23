@@ -91,11 +91,11 @@ trait DateTimeTrait {
 
 					break;
 				case 'a':
-					$format_new .= self::slash_date_format_characters( $wp_locale->get_meridiem( $this->format( 'a' ) ) );
+					$format_new .= self::slash_date_format_characters( $wp_locale->get_meridiem( 'am' === $this->format( 'a' ) ? 'am' : 'pm' ) );
 
 					break;
 				case 'A':
-					$format_new .= self::slash_date_format_characters( $wp_locale->get_meridiem( $this->format( 'A' ) ) );
+					$format_new .= self::slash_date_format_characters( $wp_locale->get_meridiem( 'AM' === $this->format( 'A' ) ? 'AM' : 'PM' ) );
 
 					break;
 				case '\\':
