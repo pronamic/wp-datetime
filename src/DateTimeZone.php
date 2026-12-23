@@ -32,11 +32,12 @@ class DateTimeZone extends \DateTimeZone {
 	public static function get_default() {
 		$timezone_string = \get_option( 'timezone_string' );
 
-		if ( ! empty( $timezone_string ) ) {
+		if ( \is_string( $timezone_string ) && ! empty( $timezone_string ) ) {
 			return new DateTimeZone( $timezone_string );
 		}
 
 		$gmt_offset = \get_option( 'gmt_offset' );
+		$gmt_offset = \is_numeric( $gmt_offset ) ? (float) $gmt_offset : 0.0;
 		$hours      = (int) $gmt_offset;
 		$minutes    = \abs( ( $gmt_offset - (int) $gmt_offset ) * 60 );
 		$offset     = \sprintf( '%+03d:%02d', $hours, $minutes );
@@ -64,8 +65,10 @@ class DateTimeZone extends \DateTimeZone {
 	public static function get_offset( $date ) {
 		$timezone_string = \get_option( 'timezone_string' );
 
-		if ( empty( $timezone_string ) ) {
-			return \intval( \floatval( \get_option( 'gmt_offset', 0 ) ) * HOUR_IN_SECONDS );
+		if ( ! \is_string( $timezone_string ) || empty( $timezone_string ) ) {
+			$gmt_offset = \get_option( 'gmt_offset', 0 );
+
+			return \is_numeric( $gmt_offset ) ? \intval( (float) $gmt_offset * HOUR_IN_SECONDS ) : 0;
 		}
 
 		$timezone = new DateTimeZone( $timezone_string );
